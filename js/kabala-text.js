@@ -14,117 +14,167 @@
     var intro = `
         <div style="text-align:justify;">
             <p>
-                <strong>
-                    Kabala giúp bạn Thấu Hiểu Chính Mình,
-                    nhận ra Hạnh Phúc Chân Thật và sống một cuộc đời
-                    đầy ý nghĩa.
-                </strong>
-                Mọi công cụ đều miễn phí, và sự lựa chọn của bạn
-                luôn mạnh hơn số phận.
+                <strong>Kabala giúp bạn Thấu Hiểu Chính Mình, nhận ra Hạnh Phúc Chân Thật và sống một cuộc đời đầy ý nghĩa.</strong>
+                Mọi công cụ đều miễn phí, và sự lựa chọn của bạn luôn mạnh hơn số phận.
             </p>
             <hr/>
             <p>
                 <a href="https://kabala.vn/triet-ly-kabala/">Triết Lý Kabala</a>,
                 <a href="https://an.kabala.vn">Đạo An</a>,
-                <a href="https://thien.dabala.vn">Thiền Định</a>,
-                <a href="https://tuvi.kabala.vn">Tử Vi</a>,
+                <a href="https://https://hz.kabala.vn/">Nhạc Chữa Lành</a>,
+                <a href="https://dich.kabala.vn/">Kinh Dịch</a>,
                 <a href="https://battu.kabala.vn">Bát Tự</a>,
-                <a href="https://number.kabala.vn">Thần Số Học</a>,
-                <a href="https://lich.kabala.vn">Lịch Vạn Niên</a>,
-                <a href="https://matrix.kabala.vn/">Ma Trận Định Mệnh</a>,
+                <a href="https://review.mzbook.vn">Review Sách</a>,
+                <a href="https://ngay.kabala.vn">Lịch Vạn Niên</a>,
+                <a href="https://giadinh.kabala.vn/">Gia Đình Hòa Hợp</a>,
                 <a href="https://huyensu.kabala.vn">Huyền Sư Kabala</a>,
-                <a href="https://kabala.vn/64-que-kinh-dich/">64 Quẻ Kinh Dịch</a>,
-                <a href="https://go.kabala.vn/bai">Bộ Bài Kinh Dịch</a>.
+                <a href="https://dich.kabala.vn/64-que-dich">64 Quẻ Kinh Dịch</a>,
+                <a href="https://go.kabala.vn/bai">Bài Kinh Dịch</a>.
             </p>
         </div>
     `;
 
-
     /* ==========================================
-       2. LƯU Ý VỀ TÍNH CHẤT THAM KHẢO
+       2. BẢNG MIỄN TRỪ PHÁP LÝ
        ========================================== */
 
     var kabala_notice = `
         <style>
-            .kabala-disclaimer {
+            .disclaimer-box {
                 box-sizing: border-box;
                 width: 100%;
                 margin: 18px 0;
-                padding: 20px 24px;
-                border: 1px solid #d9eee5;
+                padding: 22px 24px;
+                border: 1px solid #d9e9df;
                 border-radius: 14px;
-                background: linear-gradient(135deg, #effbf5, #fff);
-                color: #435b50;
+                background: linear-gradient(135deg, #f0f8f2 0%, #ffffff 100%);
+                color: #43564a;
                 font-family: inherit;
                 line-height: 1.7;
             }
 
-            .kabala-disclaimer-header {
+            .disclaimer-header {
                 display: flex;
                 align-items: center;
-                gap: 10px;
-                margin-bottom: 10px;
-                color: #245c47;
-                font-size: 15px;
-                font-weight: 700;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px 16px;
+                margin-bottom: 18px;
             }
 
-            .kabala-disclaimer-symbol {
-                width: 27px;
-                height: 27px;
-                flex: 0 0 27px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
-                background: #dff3e9;
-                color: #397b60;
-                font-size: 15px;
-                font-weight: 700;
-            }
-
-            .kabala-disclaimer p {
+            .disclaimer-title {
                 margin: 0;
-                font-size: 14px;
-                color: #53645c;
+                color: #28563b;
+                font-size: 16px;
+                line-height: 1.4;
+                font-weight: 750;
             }
 
-            .kabala-disclaimer strong {
-                color: #245c47;
+            .disclaimer-free-tag {
+                display: inline-block;
+                padding: 5px 10px;
+                border: 1px solid #cfe5d5;
+                border-radius: 20px;
+                background: #e5f3e9;
+                color: #34714a;
+                font-size: 11px;
+                line-height: 1.4;
                 font-weight: 700;
+                white-space: nowrap;
             }
 
-            @media (max-width: 600px) {
-                .kabala-disclaimer {
-                    padding: 16px;
+            .disclaimer-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px;
+            }
+
+            .disclaimer-col {
+                min-width: 0;
+            }
+
+            .disclaimer-col h5 {
+                margin: 0 0 8px;
+                color: #315f42;
+                font-size: 13px;
+                line-height: 1.5;
+                font-weight: 750;
+            }
+
+            .disclaimer-col p,
+            .disclaimer-col li {
+                color: #53645a;
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            .disclaimer-col p {
+                margin: 0;
+            }
+
+            .disclaimer-col ul {
+                margin: 0;
+                padding-left: 19px;
+            }
+
+            .disclaimer-col li + li {
+                margin-top: 8px;
+            }
+
+            .disclaimer-col strong {
+                color: #28563b;
+                font-weight: 750;
+            }
+
+            @media (max-width: 640px) {
+                .disclaimer-box {
+                    padding: 17px;
                     border-radius: 11px;
                 }
 
-                .kabala-disclaimer-header {
+                .disclaimer-header {
+                    align-items: flex-start;
+                    margin-bottom: 14px;
+                }
+
+                .disclaimer-title {
                     font-size: 14px;
                 }
 
-                .kabala-disclaimer p {
-                    font-size: 13px;
-                    line-height: 1.65;
+                .disclaimer-grid {
+                    grid-template-columns: 1fr;
+                    gap: 16px;
+                }
+
+                .disclaimer-col p,
+                .disclaimer-col li {
+                    font-size: 12px;
                 }
             }
         </style>
 
-        <div class="kabala-disclaimer">
-            <div class="kabala-disclaimer-header">
-                <span class="kabala-disclaimer-symbol">i</span>
-                <span>Lưu ý quan trọng</span>
+        <div class="disclaimer-box">
+            <div class="disclaimer-header">
+                <h4 class="disclaimer-title">Bảng Từ Chối Chịu Mọi Trách Nhiệm &amp; Miễn Trừ Pháp Lý</h4>
+                <span class="disclaimer-free-tag">Dịch Vụ Hoàn Toàn Miễn Phí · 0₫</span>
             </div>
-            <p>
-                Toàn bộ thông tin chỉ mang tính chất
-                <strong>tham khảo</strong>, không cấu thành lời khuyên
-                chuyên môn về y tế, sức khỏe, tài chính, đầu tư,
-                pháp lý hay quyết định hôn nhân – sự nghiệp.
-            </p>
+
+            <div class="disclaimer-grid">
+                <div class="disclaimer-col">
+                    <h5>1. Cam kết dịch vụ miễn phí</h5>
+                    <p><strong>Đây là dịch vụ miễn phí 100%</strong> phục vụ mục đích tra cứu văn hóa dân gian, học thuật và chiêm nghiệm cá nhân. Kabala không thu bất kỳ khoản phí nào, không yêu cầu đăng nhập, không bán vật phẩm phong thủy và không cung cấp dịch vụ tư vấn thương mại hay cổ súy mê tín dị đoan.</p>
+                </div>
+
+                <div class="disclaimer-col">
+                    <h5>2. Từ chối chịu mọi trách nhiệm</h5>
+                    <ul>
+                        <li>Toàn bộ thông tin chỉ mang tính chất <strong>tham khảo</strong>, không cấu thành lời khuyên chuyên môn về y tế, sức khỏe, tài chính, đầu tư, pháp lý hay quyết định hôn nhân – sự nghiệp.</li>
+                        <li>Người dùng hoàn toàn tự chủ và tự chịu trách nhiệm đối với mọi lựa chọn hoặc hành động của mình. Ban vận hành <strong>từ chối chịu mọi trách nhiệm</strong> đối với bất kỳ tổn thất, rủi ro hay hệ quả trực tiếp/gián tiếp nào phát sinh từ việc sử dụng thông tin trên website.</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     `;
-
 
     /* ==========================================
        3. ICON NỔI: LA BÀN + ĐẠO AN
@@ -135,7 +185,6 @@
 
         var style = document.createElement("style");
         style.id = "kabala-floating-buttons-style";
-
         style.textContent = `
             #kabala-floating-buttons {
                 position: fixed;
@@ -166,7 +215,6 @@
                 box-shadow: 0 5px 18px rgba(0,0,0,.25);
             }
 
-            /* La Bàn */
             #kabala-floating-buttons .laban-compass {
                 display: block;
                 font-size: 32px;
@@ -179,7 +227,6 @@
                 to { transform: rotate(360deg); }
             }
 
-            /* Đạo An */
             #kabala-floating-buttons .daoan-icon {
                 width: 25px;
                 height: 25px;
@@ -223,7 +270,6 @@
                 }
             }
         `;
-
         document.head.appendChild(style);
 
         var container = document.createElement("div");
@@ -246,7 +292,6 @@
 
         buttons.forEach(function (item) {
             var link = document.createElement("a");
-
             link.id = item.id;
             link.href = item.url;
             link.target = "_blank";
@@ -264,9 +309,8 @@
         document.body.appendChild(container);
     }
 
-
     /* ==========================================
-       4. LIVECHAT
+       4. KHỞI TẠO NỘI DUNG KABALA + LIVECHAT
        ========================================== */
 
     function loadLivechat() {
@@ -278,14 +322,8 @@
         script.id = "kabala-livechat-script";
         script.src = "https://kabala.vn/js/kabala-livechat.js";
         script.async = true;
-
         document.head.appendChild(script);
     }
-
-
-    /* ==========================================
-       5. KHỞI TẠO NỘI DUNG KABALA
-       ========================================== */
 
     function initKabalaText() {
         var introElement = document.getElementById("kabala-intro");
@@ -307,11 +345,11 @@
 })();
 
 
-/* ==========================================
-   6. KABALA ECOSYSTEM POPUP
-   Giới thiệu 4 dịch vụ
-   Hiển thị tối đa 1 lần/ngày/trình duyệt
-   ========================================== */
+// ==========================================
+// KABALA ECOSYSTEM POPUP
+// Giới thiệu 4 dịch vụ trong hệ sinh thái
+// Hiển thị tối đa 1 lần/ngày/trình duyệt
+// ==========================================
 
 (function () {
     "use strict";
@@ -325,9 +363,6 @@
 
         return now.getFullYear() + "-" + month + "-" + day;
     }
-
-
-    /* DANH SÁCH DỊCH VỤ */
 
     var services = [
         {
@@ -368,13 +403,14 @@
         }
     ];
 
-
     /* ==========================================
-       7. POPUP CSS
+       CSS POPUP
        ========================================== */
 
     function injectStyles() {
-        if (document.getElementById("kabala-eco-styles")) return;
+        if (document.getElementById("kabala-eco-styles")) {
+            return;
+        }
 
         var style = document.createElement("style");
         style.id = "kabala-eco-styles";
@@ -389,7 +425,7 @@
                 justify-content: center;
                 padding: 20px;
                 box-sizing: border-box;
-                background: rgba(12,20,16,.72);
+                background: rgba(12, 20, 16, .72);
                 backdrop-filter: blur(5px);
                 -webkit-backdrop-filter: blur(5px);
                 animation: kabalaEcoFade .25s ease;
@@ -475,7 +511,7 @@
             #kabala-eco-popup .eco-card:hover {
                 transform: translateY(-3px);
                 border-color: #b6d2bd;
-                box-shadow: 0 9px 25px rgba(35,75,45,.10);
+                box-shadow: 0 9px 25px rgba(35, 75, 45, .10);
             }
 
             #kabala-eco-popup .eco-cover {
@@ -517,19 +553,19 @@
             }
 
             #kabala-eco-popup .education {
-                background: linear-gradient(135deg,#315e49,#79a77b);
+                background: linear-gradient(135deg, #315e49, #79a77b);
             }
 
             #kabala-eco-popup .books {
-                background: linear-gradient(135deg,#805b42,#d2a878);
+                background: linear-gradient(135deg, #805b42, #d2a878);
             }
 
             #kabala-eco-popup .calendar {
-                background: linear-gradient(135deg,#315b70,#75a6b1);
+                background: linear-gradient(135deg, #315b70, #75a6b1);
             }
 
             #kabala-eco-popup .mystic {
-                background: linear-gradient(135deg,#51436e,#9a83b7);
+                background: linear-gradient(135deg, #51436e, #9a83b7);
             }
 
             #kabala-eco-popup .eco-content {
@@ -701,14 +737,16 @@
         document.head.appendChild(style);
     }
 
-
     /* ==========================================
-       8. ĐÓNG POPUP
+       ĐÓNG POPUP
        ========================================== */
 
     function closePopup() {
         try {
-            localStorage.setItem(STORAGE_KEY, getLocalDateKey());
+            localStorage.setItem(
+                STORAGE_KEY,
+                getLocalDateKey()
+            );
         } catch (error) {}
 
         var overlay = document.getElementById("kabala-eco-overlay");
@@ -726,14 +764,16 @@
         }
     }
 
-
     /* ==========================================
-       9. TẠO POPUP
+       TẠO POPUP
        ========================================== */
 
     function showKabalaPopup() {
         try {
-            if (localStorage.getItem(STORAGE_KEY) === getLocalDateKey()) {
+            if (
+                localStorage.getItem(STORAGE_KEY) ===
+                getLocalDateKey()
+            ) {
                 return;
             }
         } catch (error) {}
@@ -745,15 +785,20 @@
         injectStyles();
 
         var overlay = document.createElement("div");
+
         overlay.id = "kabala-eco-overlay";
         overlay.setAttribute("role", "dialog");
         overlay.setAttribute("aria-modal", "true");
-        overlay.setAttribute("aria-label", "Khám phá hệ sinh thái Kabala");
+        overlay.setAttribute(
+            "aria-label",
+            "Khám phá hệ sinh thái Kabala"
+        );
 
         var popup = document.createElement("div");
         popup.id = "kabala-eco-popup";
 
         var closeButton = document.createElement("button");
+
         closeButton.id = "kabala-eco-close";
         closeButton.type = "button";
         closeButton.setAttribute("aria-label", "Đóng");
@@ -791,7 +836,9 @@
 
             card.innerHTML = `
                 <div class="eco-cover ${service.theme}">
-                    <span class="eco-icon">${service.icon}</span>
+                    <span class="eco-icon">
+                        ${service.icon}
+                    </span>
                 </div>
 
                 <div class="eco-content">
@@ -814,7 +861,10 @@
                 </div>
             `;
 
-            card.addEventListener("click", closePopup);
+            card.addEventListener("click", function () {
+                closePopup();
+            });
+
             grid.appendChild(card);
         });
 
@@ -822,6 +872,7 @@
         footer.className = "eco-footer";
 
         var dismissButton = document.createElement("button");
+
         dismissButton.className = "eco-dismiss";
         dismissButton.type = "button";
         dismissButton.textContent = "Không quan tâm hôm nay";
@@ -849,12 +900,12 @@
         document.body.appendChild(overlay);
 
         document.addEventListener("keydown", handleEscape);
+
         closeButton.focus();
     }
 
-
     /* ==========================================
-       10. DOCUMENT READY STATE
+       KHỞI CHẠY POPUP
        ========================================== */
 
     function initPopup() {
