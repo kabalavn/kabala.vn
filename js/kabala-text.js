@@ -1,73 +1,323 @@
 
 /* ==========================================
    KABALA - EMBED SCRIPT
+   File: kabala-text.js
    ========================================== */
 
-// INTRO KABALA
-var intro = `<div style="text-align:justify;">
-<p><img style="height: auto; display: block; margin-left: auto; margin-right: auto;" src="https://kabala.vn/logo.png" alt="Kabala" width="264"></p>
-<p><strong>Kabala giúp bạn Thấu Hiểu Chính Mình, nhận ra Hạnh Phúc Chân Thật và sống một cuộc đời đầy ý nghĩa.</strong> Mọi công cụ đều miễn phí, và sự lựa chọn của bạn luôn mạnh hơn số phận.</p>
-<hr/>
-<p><a href="https://kabala.vn/triet-ly-kabala/">Triết Lý Kabala</a>, <a href="https://an.kabala.vn">Đạo An</a>, <a href="https://thien.dabala.vn">Thiền Định</a>, <a href="https://tuvi.kabala.vn">Tử Vi</a>, <a href="https://battu.kabala.vn">Bát Tự</a>, <a href="https://number.kabala.vn">Thần Số Học</a>, <a href="https://lich.kabala.vn">Lịch Vạn Niên</a>, <a href="https://matrix.kabala.vn/">Ma Trận Định Mệnh</a>, <a href="https://huyensu.kabala.vn">Huyền Sư Kabala</a>, <a href="https://kabala.vn/64-que-kinh-dich/">64 Quẻ Kinh Dịch</a>, <a href="https://go.kabala.vn/bai">Bộ Bài Kinh Dịch</a>.</p>
-</div>`;
+(function () {
+    "use strict";
 
-// THÔNG BÁO BẢO MẬT
-var kabala_notice = '<div style="margin-top:15px; padding:12px; border-left:4px solid #4CAF50; background:#f6fff6;color: #000;font-size:13px; line-height:1.5;"><strong>🔒 Cam kết bảo mật:</strong> Thông tin bạn nhập vào form xem huyền học Kabala chỉ được sử dụng để tạo kết quả cho riêng bạn, không lưu trữ, không chuyển sang dịch vụ khác và không bán dữ liệu dưới bất kỳ hình thức nào.</div>';
+    /* ==========================================
+       1. INTRO KABALA
+       ========================================== */
 
-// THƯ KABALA
-var letter = '<p><img style="page-break-after: always; display: block; margin-left: auto; margin-right: auto;" src="https://kabala.vn/images/kabala-letter.png" width="100%"></p>';
+    var intro = `
+        <div style="text-align:justify;">
+            <p>
+                <strong>
+                    Kabala giúp bạn Thấu Hiểu Chính Mình,
+                    nhận ra Hạnh Phúc Chân Thật và sống một cuộc đời
+                    đầy ý nghĩa.
+                </strong>
+                Mọi công cụ đều miễn phí, và sự lựa chọn của bạn
+                luôn mạnh hơn số phận.
+            </p>
+            <hr/>
+            <p>
+                <a href="https://kabala.vn/triet-ly-kabala/">Triết Lý Kabala</a>,
+                <a href="https://an.kabala.vn">Đạo An</a>,
+                <a href="https://thien.dabala.vn">Thiền Định</a>,
+                <a href="https://tuvi.kabala.vn">Tử Vi</a>,
+                <a href="https://battu.kabala.vn">Bát Tự</a>,
+                <a href="https://number.kabala.vn">Thần Số Học</a>,
+                <a href="https://lich.kabala.vn">Lịch Vạn Niên</a>,
+                <a href="https://matrix.kabala.vn/">Ma Trận Định Mệnh</a>,
+                <a href="https://huyensu.kabala.vn">Huyền Sư Kabala</a>,
+                <a href="https://kabala.vn/64-que-kinh-dich/">64 Quẻ Kinh Dịch</a>,
+                <a href="https://go.kabala.vn/bai">Bộ Bài Kinh Dịch</a>.
+            </p>
+        </div>
+    `;
 
-// BANNER KABALA EGO
-var banner_ego = '<div class="text-center kala-print-ebook" style="display:none;"><img src="https://kabala.vn/images/Kabala_EGO_Banner_vuong-600.png" alt="Banner Kabala EGO - Khám phá tiềm năng bản thân"/> <fieldset><em>Kabala EGO là một bản báo cáo dành riêng cho bạn, giúp bạn thấu hiểu chính mình, và đi tìm câu trả lời cho câu hỏi: "<strong>Hạnh Phúc là gì?</strong>", "<strong>Ý nghĩa cuộc sống là gì?</strong>".</em> </fieldset> <p>www.kabala.vn</p></div> <div class="row box-kabala-ego"> <div class="text-center"> <a target="_blank" class="show-for-large-up" href="https://kabala.vn/ego?ref=kabala" title="Kabala EGO - Khám phá tiềm năng bản thân"><img width="100%" src="https://kabala.vn/wp-content/uploads/2023/05/EGO_-Banner_ngang_to.png" alt="Banner Kabala EGO - Khám phá tiềm năng bản thân"/></a> <a target="_blank" class="show-for-medium-down" href="https://kabala.vn/ego?ref=kabala" title="Kabala EGO - Khám phá tiềm năng bản thân"><img width="100%" src="https://kabala.vn/wp-content/uploads/2023/05/Kabala_EGO_Banner_vuong-600.png" alt="Banner Kabala EGO - Khám phá tiềm năng bản thân"/></a> </div> </div>';
 
-// ==========================================
-// DOM READY
-// ==========================================
+    /* ==========================================
+       2. LƯU Ý VỀ TÍNH CHẤT THAM KHẢO
+       ========================================== */
 
-document.addEventListener("DOMContentLoaded", function() {
+    var kabala_notice = `
+        <style>
+            .kabala-disclaimer {
+                box-sizing: border-box;
+                width: 100%;
+                margin: 18px 0;
+                padding: 20px 24px;
+                border: 1px solid #d9eee5;
+                border-radius: 14px;
+                background: linear-gradient(135deg, #effbf5, #fff);
+                color: #435b50;
+                font-family: inherit;
+                line-height: 1.7;
+            }
 
-    var introElement = document.getElementById("kabala-intro");
-    var letterElement = document.getElementById("kabala-letter");
-    var bannerEgoElement = document.getElementById("banner-ego");
+            .kabala-disclaimer-header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 10px;
+                color: #245c47;
+                font-size: 15px;
+                font-weight: 700;
+            }
 
-    // Gắn intro + thông báo bảo mật
-    if (introElement) {
-        introElement.innerHTML = intro + kabala_notice;
+            .kabala-disclaimer-symbol {
+                width: 27px;
+                height: 27px;
+                flex: 0 0 27px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                background: #dff3e9;
+                color: #397b60;
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            .kabala-disclaimer p {
+                margin: 0;
+                font-size: 14px;
+                color: #53645c;
+            }
+
+            .kabala-disclaimer strong {
+                color: #245c47;
+                font-weight: 700;
+            }
+
+            @media (max-width: 600px) {
+                .kabala-disclaimer {
+                    padding: 16px;
+                    border-radius: 11px;
+                }
+
+                .kabala-disclaimer-header {
+                    font-size: 14px;
+                }
+
+                .kabala-disclaimer p {
+                    font-size: 13px;
+                    line-height: 1.65;
+                }
+            }
+        </style>
+
+        <div class="kabala-disclaimer">
+            <div class="kabala-disclaimer-header">
+                <span class="kabala-disclaimer-symbol">i</span>
+                <span>Lưu ý quan trọng</span>
+            </div>
+            <p>
+                Toàn bộ thông tin chỉ mang tính chất
+                <strong>tham khảo</strong>, không cấu thành lời khuyên
+                chuyên môn về y tế, sức khỏe, tài chính, đầu tư,
+                pháp lý hay quyết định hôn nhân – sự nghiệp.
+            </p>
+        </div>
+    `;
+
+
+    /* ==========================================
+       3. ICON NỔI: LA BÀN + ĐẠO AN
+       ========================================== */
+
+    function initKabalaButtons() {
+        if (document.getElementById("kabala-floating-buttons")) return;
+
+        var style = document.createElement("style");
+        style.id = "kabala-floating-buttons-style";
+
+        style.textContent = `
+            #kabala-floating-buttons {
+                position: fixed;
+                right: 20px;
+                bottom: 20px;
+                z-index: 99999;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            #kabala-floating-buttons a {
+                width: 54px;
+                height: 54px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #fff;
+                border: 1px solid #e5e5e5;
+                border-radius: 50%;
+                box-shadow: 0 3px 14px rgba(0,0,0,.18);
+                text-decoration: none !important;
+                transition: transform .25s ease, box-shadow .25s ease;
+            }
+
+            #kabala-floating-buttons a:hover {
+                transform: scale(1.1);
+                box-shadow: 0 5px 18px rgba(0,0,0,.25);
+            }
+
+            /* La Bàn */
+            #kabala-floating-buttons .laban-compass {
+                display: block;
+                font-size: 32px;
+                line-height: 1;
+                animation: kabala-compass-spin 8s linear infinite;
+            }
+
+            @keyframes kabala-compass-spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+
+            /* Đạo An */
+            #kabala-floating-buttons .daoan-icon {
+                width: 25px;
+                height: 25px;
+                border: 1.8px solid #52745f;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+            }
+
+            #kabala-floating-buttons .daoan-icon::before {
+                content: "";
+                width: 5px;
+                height: 5px;
+                background: #52745f;
+                border-radius: 50%;
+                display: block;
+            }
+
+            @media (max-width: 480px) {
+                #kabala-floating-buttons {
+                    right: 14px;
+                    bottom: 16px;
+                    gap: 10px;
+                }
+
+                #kabala-floating-buttons a {
+                    width: 48px;
+                    height: 48px;
+                }
+
+                #kabala-floating-buttons .laban-compass {
+                    font-size: 29px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                #kabala-floating-buttons .laban-compass {
+                    animation: none;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+
+        var container = document.createElement("div");
+        container.id = "kabala-floating-buttons";
+
+        var buttons = [
+            {
+                id: "kabala-laban-button",
+                url: "https://laban.kabala.vn",
+                title: "Giáo Dục La Bàn",
+                type: "compass"
+            },
+            {
+                id: "kabala-daoan-button",
+                url: "https://an.kabala.vn/",
+                title: "Đạo An",
+                type: "daoan"
+            }
+        ];
+
+        buttons.forEach(function (item) {
+            var link = document.createElement("a");
+
+            link.id = item.id;
+            link.href = item.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.title = item.title;
+            link.setAttribute("aria-label", item.title);
+
+            link.innerHTML = item.type === "compass"
+                ? '<span class="laban-compass">🧭</span>'
+                : '<span class="daoan-icon"></span>';
+
+            container.appendChild(link);
+        });
+
+        document.body.appendChild(container);
     }
 
-    if (letterElement) {
-        letterElement.innerHTML = letter;
-    }
 
-    if (bannerEgoElement) {
-        bannerEgoElement.innerHTML = banner_ego;
-    }
+    /* ==========================================
+       4. LIVECHAT
+       ========================================== */
 
-    // Load Livechat - GIỮ NGUYÊN
-    function loadScript(url) {
-        var script = document.createElement('script');
-        script.src = url;
+    function loadLivechat() {
+        if (document.getElementById("kabala-livechat-script")) {
+            return;
+        }
+
+        var script = document.createElement("script");
+        script.id = "kabala-livechat-script";
+        script.src = "https://kabala.vn/js/kabala-livechat.js";
+        script.async = true;
+
         document.head.appendChild(script);
     }
 
-    loadScript('https://kabala.vn/js/kabala-livechat.js');
 
-});
+    /* ==========================================
+       5. KHỞI TẠO NỘI DUNG KABALA
+       ========================================== */
+
+    function initKabalaText() {
+        var introElement = document.getElementById("kabala-intro");
+
+        if (introElement) {
+            introElement.innerHTML = intro + kabala_notice;
+        }
+
+        initKabalaButtons();
+        loadLivechat();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initKabalaText);
+    } else {
+        initKabalaText();
+    }
+
+})();
 
 
-// ==========================================
-// KABALA ECOSYSTEM POPUP
-// Giới thiệu 4 dịch vụ trong hệ sinh thái
-// Hiển thị tối đa 1 lần/ngày/trình duyệt
-// ==========================================
+/* ==========================================
+   6. KABALA ECOSYSTEM POPUP
+   Giới thiệu 4 dịch vụ
+   Hiển thị tối đa 1 lần/ngày/trình duyệt
+   ========================================== */
 
 (function () {
-
     "use strict";
 
     var STORAGE_KEY = "kabala_ecosystem_popup_last_shown";
 
-    // Lấy ngày hiện tại theo máy người dùng
     function getLocalDateKey() {
         var now = new Date();
         var month = String(now.getMonth() + 1).padStart(2, "0");
@@ -76,7 +326,9 @@ document.addEventListener("DOMContentLoaded", function() {
         return now.getFullYear() + "-" + month + "-" + day;
     }
 
-    // DANH SÁCH DỊCH VỤ
+
+    /* DANH SÁCH DỊCH VỤ */
+
     var services = [
         {
             name: "Giáo Dục La Bàn",
@@ -117,21 +369,17 @@ document.addEventListener("DOMContentLoaded", function() {
     ];
 
 
-    // ==========================================
-    // CSS
-    // ==========================================
+    /* ==========================================
+       7. POPUP CSS
+       ========================================== */
 
     function injectStyles() {
-
-        if (document.getElementById("kabala-eco-styles")) {
-            return;
-        }
+        if (document.getElementById("kabala-eco-styles")) return;
 
         var style = document.createElement("style");
         style.id = "kabala-eco-styles";
 
         style.textContent = `
-
             #kabala-eco-overlay {
                 position: fixed;
                 inset: 0;
@@ -141,7 +389,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 justify-content: center;
                 padding: 20px;
                 box-sizing: border-box;
-                background: rgba(12, 20, 16, .72);
+                background: rgba(12,20,16,.72);
                 backdrop-filter: blur(5px);
                 -webkit-backdrop-filter: blur(5px);
                 animation: kabalaEcoFade .25s ease;
@@ -227,7 +475,7 @@ document.addEventListener("DOMContentLoaded", function() {
             #kabala-eco-popup .eco-card:hover {
                 transform: translateY(-3px);
                 border-color: #b6d2bd;
-                box-shadow: 0 9px 25px rgba(35, 75, 45, .10);
+                box-shadow: 0 9px 25px rgba(35,75,45,.10);
             }
 
             #kabala-eco-popup .eco-cover {
@@ -269,19 +517,19 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             #kabala-eco-popup .education {
-                background: linear-gradient(135deg, #315e49, #79a77b);
+                background: linear-gradient(135deg,#315e49,#79a77b);
             }
 
             #kabala-eco-popup .books {
-                background: linear-gradient(135deg, #805b42, #d2a878);
+                background: linear-gradient(135deg,#805b42,#d2a878);
             }
 
             #kabala-eco-popup .calendar {
-                background: linear-gradient(135deg, #315b70, #75a6b1);
+                background: linear-gradient(135deg,#315b70,#75a6b1);
             }
 
             #kabala-eco-popup .mystic {
-                background: linear-gradient(135deg, #51436e, #9a83b7);
+                background: linear-gradient(135deg,#51436e,#9a83b7);
             }
 
             #kabala-eco-popup .eco-content {
@@ -383,7 +631,6 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             @media (max-width: 540px) {
-
                 #kabala-eco-overlay {
                     padding: 12px;
                 }
@@ -455,97 +702,65 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // ==========================================
-    // ĐÓNG POPUP
-    // ==========================================
+    /* ==========================================
+       8. ĐÓNG POPUP
+       ========================================== */
 
     function closePopup() {
-
         try {
-            localStorage.setItem(
-                STORAGE_KEY,
-                getLocalDateKey()
-            );
+            localStorage.setItem(STORAGE_KEY, getLocalDateKey());
         } catch (error) {}
 
-        var overlay = document.getElementById(
-            "kabala-eco-overlay"
-        );
+        var overlay = document.getElementById("kabala-eco-overlay");
 
         if (overlay) {
             overlay.remove();
         }
 
-        document.removeEventListener(
-            "keydown",
-            handleEscape
-        );
+        document.removeEventListener("keydown", handleEscape);
     }
 
     function handleEscape(event) {
-
         if (event.key === "Escape") {
             closePopup();
         }
     }
 
 
-    // ==========================================
-    // TẠO POPUP
-    // ==========================================
+    /* ==========================================
+       9. TẠO POPUP
+       ========================================== */
 
     function showKabalaPopup() {
-
-        // Kiểm tra đã hiển thị hôm nay chưa
         try {
-            if (
-                localStorage.getItem(STORAGE_KEY) ===
-                getLocalDateKey()
-            ) {
+            if (localStorage.getItem(STORAGE_KEY) === getLocalDateKey()) {
                 return;
             }
         } catch (error) {}
 
-        // Tránh popup trùng lặp
-        if (
-            document.getElementById("kabala-eco-overlay")
-        ) {
+        if (document.getElementById("kabala-eco-overlay")) {
             return;
         }
 
         injectStyles();
 
-        // Overlay
         var overlay = document.createElement("div");
-
         overlay.id = "kabala-eco-overlay";
         overlay.setAttribute("role", "dialog");
         overlay.setAttribute("aria-modal", "true");
-        overlay.setAttribute(
-            "aria-label",
-            "Khám phá hệ sinh thái Kabala"
-        );
+        overlay.setAttribute("aria-label", "Khám phá hệ sinh thái Kabala");
 
-        // Popup
         var popup = document.createElement("div");
         popup.id = "kabala-eco-popup";
 
-        // Nút đóng
         var closeButton = document.createElement("button");
-
         closeButton.id = "kabala-eco-close";
         closeButton.type = "button";
         closeButton.setAttribute("aria-label", "Đóng");
         closeButton.innerHTML = "&times;";
+        closeButton.addEventListener("click", closePopup);
 
-        closeButton.addEventListener(
-            "click",
-            closePopup
-        );
-
-        // Header
         var header = document.createElement("div");
-
         header.className = "eco-header";
 
         header.innerHTML = `
@@ -563,13 +778,10 @@ document.addEventListener("DOMContentLoaded", function() {
             </p>
         `;
 
-        // Grid dịch vụ
         var grid = document.createElement("div");
-
         grid.className = "eco-grid";
 
-        services.forEach(function(service) {
-
+        services.forEach(function (service) {
             var card = document.createElement("a");
 
             card.className = "eco-card";
@@ -579,13 +791,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
             card.innerHTML = `
                 <div class="eco-cover ${service.theme}">
-                    <span class="eco-icon">
-                        ${service.icon}
-                    </span>
+                    <span class="eco-icon">${service.icon}</span>
                 </div>
 
                 <div class="eco-content">
-
                     <div class="eco-category">
                         ${service.category}
                     </div>
@@ -602,38 +811,24 @@ document.addEventListener("DOMContentLoaded", function() {
                         ${service.action}
                         <span>→</span>
                     </div>
-
                 </div>
             `;
 
-            // Mở trang mới và đóng popup
-            card.addEventListener("click", function() {
-                closePopup();
-            });
-
+            card.addEventListener("click", closePopup);
             grid.appendChild(card);
         });
 
-        // Footer
         var footer = document.createElement("div");
-
         footer.className = "eco-footer";
 
         var dismissButton = document.createElement("button");
-
         dismissButton.className = "eco-dismiss";
         dismissButton.type = "button";
-        dismissButton.textContent =
-            "Không quan tâm hôm nay";
-
-        dismissButton.addEventListener(
-            "click",
-            closePopup
-        );
+        dismissButton.textContent = "Không quan tâm hôm nay";
+        dismissButton.addEventListener("click", closePopup);
 
         footer.appendChild(dismissButton);
 
-        // Lắp ráp popup
         popup.appendChild(closeButton);
         popup.appendChild(header);
         popup.appendChild(grid);
@@ -641,52 +836,35 @@ document.addEventListener("DOMContentLoaded", function() {
 
         overlay.appendChild(popup);
 
-        // Click ra ngoài để đóng
-        overlay.addEventListener("click", function(event) {
-
+        overlay.addEventListener("click", function (event) {
             if (event.target === overlay) {
                 closePopup();
             }
-
         });
 
-        // Ngăn click bên trong popup đóng overlay
-        popup.addEventListener("click", function(event) {
+        popup.addEventListener("click", function (event) {
             event.stopPropagation();
         });
 
         document.body.appendChild(overlay);
 
-        document.addEventListener(
-            "keydown",
-            handleEscape
-        );
-
+        document.addEventListener("keydown", handleEscape);
         closeButton.focus();
     }
 
 
-    // ==========================================
-    // KHỞI CHẠY
-    // ==========================================
+    /* ==========================================
+       10. DOCUMENT READY STATE
+       ========================================== */
 
     function initPopup() {
-
-        // Chờ 1,2 giây sau khi DOM sẵn sàng
         setTimeout(showKabalaPopup, 1200);
     }
 
     if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            initPopup
-        );
-
+        document.addEventListener("DOMContentLoaded", initPopup);
     } else {
-
         initPopup();
-
     }
 
 })();
